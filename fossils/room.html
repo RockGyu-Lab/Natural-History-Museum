@@ -6,6 +6,69 @@
 <title>전시실 · {name}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./hall.css">
+<style>
+/* 이야기 전시실 */
+.story{--c:var(--paleo)}
+.intro{position:relative;padding:16px 18px 16px 21px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.intro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.intro h2{margin:0 0 6px;color:var(--c)}
+.intro p{margin:6px 0 0;font-size:1rem}
+/* 장 바로가기: 위에 붙어 따라옴 */
+.chapnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:14px 0 0;background:linear-gradient(180deg,var(--bg) 70%,transparent);scrollbar-width:none}
+.chapnav::-webkit-scrollbar{display:none}
+.chapnav a{flex:0 0 auto;font-size:.8rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;background:var(--card);white-space:nowrap}
+.chapnav a.on{color:var(--bg);background:var(--c);border-color:var(--c);font-weight:700}
+.chap{scroll-margin-top:56px;margin-top:34px}
+.chap-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.chap-h .no{font-size:.78rem;letter-spacing:.14em;color:var(--c)}
+.chap-h b{font-size:clamp(1.3rem,4.6vw,1.7rem);color:#fff}
+.chap-h .en{font-size:.95rem;color:var(--muted)}
+.chap-h .span{flex-basis:100%;font-size:.84rem;color:var(--muted)}
+.chap-h .theme{flex-basis:100%;font-size:1.02rem;font-weight:700;color:var(--c)}
+.chap p.tx{font-size:1rem;margin:14px 0}
+.chap p.tx b,.fact b,.exh .cap b,.ext b{color:#fff}
+/* 화석 전시대 */
+.exh{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:start;margin:14px 0;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .15s,box-shadow .15s}
+.exh:hover{border-color:var(--gold);box-shadow:0 0 18px rgba(246,195,91,.15)}
+.exh img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#111a33;display:block}
+.exh .nm{display:block;font-size:1.08rem;font-weight:800;color:#fff;line-height:1.35}
+.exh .meta{display:block;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+.exh .meta i{color:var(--fg)}
+.exh .cap{display:block;font-size:.92rem;margin:6px 0 4px}
+.exh .more{font-size:.8rem;color:var(--gold)}
+.exh .lab{font-size:.68rem;letter-spacing:.16em;color:var(--gold)}
+/* 재미있는 이야기 상자 */
+.fact{display:block;position:relative;margin:14px 0;padding:12px 16px 12px 46px;border-radius:14px;border:1px dashed var(--k);background:rgba(255,255,255,.02)}
+.fact::before{content:var(--i);position:absolute;left:15px;top:11px;font-size:1.1rem;color:var(--k)}
+.fact .k{font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--k)}
+.fact .t{display:block;font-weight:800;color:#fff;margin:1px 0 3px}
+.fact .b{font-size:.92rem;color:var(--fg)}
+.fact.name{--k:var(--gold2);--i:"✎"}
+.fact.fun{--k:var(--gold);--i:"✦"}
+.fact.class{--k:#86efac;--i:"✓"}
+/* 특별관 길 */
+.golink{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg)}
+.golink b{display:block;color:var(--gold2)}
+.golink span span{font-size:.86rem;color:var(--muted)}
+.golink::after{content:"→";font-size:1.2rem;color:var(--gold2)}
+/* 자료 전시 그림 */
+.ref{margin:14px 0;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.ref img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.ref figcaption{font-size:.9rem;margin-top:8px}
+.ref small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
+/* 대멸종 */
+.ext{margin:26px 0 8px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(220,38,38,.22),rgba(80,10,20,.35));border:1px solid rgba(248,113,113,.45);box-shadow:0 0 24px rgba(220,38,38,.15)}
+.ext .k{font-size:.72rem;font-weight:700;letter-spacing:.18em;color:#fca5a5}
+.ext h3{margin:2px 0 0;font-size:1.2rem;color:#fff}
+.ext .en{font-size:.84rem;color:#fecaca}
+.ext .when{font-size:.84rem;color:#fca5a5;margin:2px 0 6px}
+.ext p{margin:0;font-size:.95rem}
+.outro{margin-top:30px;text-align:center;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.outro h2{justify-content:center;margin:0 0 6px}.outro h2::after{display:none}
+.outro p{margin:0 0 12px;color:var(--muted)}
+.outro a{display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--meso);color:var(--meso);text-decoration:none;font-weight:700}
+@media (max-width:560px){.exh{grid-template-columns:110px 1fr;gap:10px;padding:10px}.fact{padding-left:40px}.fact::before{left:13px}}
+</style>
 </head>
 <body>
 <main>
@@ -18,6 +81,7 @@
 <script src="../site.js"></script>
 <script src="./data.js"></script>
 <script src="./hall.js"></script>
+<script src="./stories.js"></script>
 <script>
 const r = new URLSearchParams(location.search).get('r');
 const key = ROOMS[r] ? r : 'paleo';
@@ -27,17 +91,76 @@ document.getElementById('bandBox').innerHTML = band(key);
 document.getElementById('title').innerHTML = `${room.name}<span class="en-sub" lang="en">${ROOM_EN[key]}</span>`;
 document.getElementById('span').textContent = room.span;
 const list = FOSSILS.filter(f => f.group === key).sort((a, b) => b.ma - a.ma || a.n - b.n);
-let html = '';
-if (!list.length) {
-  html = `<div class="empty">이 시대의 실물 표본은 아직 없어요. 그림과 자료로 보여 주는 <span class="badge ref">${esc(MUSEUM.badgeRef)}</span>을 준비하고 있어요.</div>`;
-} else {
+const pad = n => String(n).padStart(2, '0');
+
+/* 기별 표본 목록(이야기가 없는 전시실, 또는 이야기 뒤의 '모아 보기') */
+function gridByPeriod() {
+  let h = '';
   for (const p of room.periods) {
     const g = list.filter(f => f.period === p);
     if (!g.length) continue;
-    html += `<div class="period-h"><b>${p} <span lang="en" style="font-weight:500;color:var(--muted)">${EN[p]}</span></b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
+    h += `<div class="period-h"><b>${p} <span lang="en" style="font-weight:500;color:var(--muted)">${EN[p]}</span></b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
   }
+  return h;
 }
-document.getElementById('list').innerHTML = html;
+
+/* 이야기 전시실 */
+function storyHTML(st) {
+  const item = it => {
+    switch (it.type) {
+      case 'p': return `<p class="tx">${it.html}</p>`;
+      case 'fossil': {
+        const f = byN(it.n);
+        return `<a class="exh" href="specimen.html?n=${f.n}&from=${key}">
+          <img src="img/${pad(f.n)}-t.jpg" alt="${esc(f.name)} 사진" loading="lazy" width="480" height="480">
+          <span><span class="lab">실물 화석 · No. ${pad(f.n)}</span><span class="nm">${esc(f.name)}</span>
+          <span class="meta"><span lang="en">${esc(f.en)}</span>${f.sci ? ` · <i>${esc(f.sci)}</i>` : ''}</span>
+          ${badges(f)}<span class="cap">${it.cap}</span><span class="more">자세히 보기 →</span></span></a>`;
+      }
+      case 'fact': {
+        const k = { name: '이름의 유래', fun: '재미있는 이야기', class: '교과서 연결' }[it.kind];
+        const t = it.t.replace(/^교과서 연결 · /, '');
+        return `<aside class="fact ${it.kind}"><span class="k">${k}</span><span class="t">${t}</span><span class="b">${it.b}</span></aside>`;
+      }
+      case 'link': return `<a class="golink" href="${it.href}"><span><b>${it.t}</b><span>${it.b}</span></span></a>`;
+      case 'ref': return `<figure class="ref"><img src="ref/${it.img}" alt="${it.alt || ''}" loading="lazy"><figcaption><span class="badge ref">${esc(MUSEUM.badgeRef)}</span> ${it.cap}<small>${it.credit}</small></figcaption></figure>`;
+      case 'extinction': return `<section class="ext" aria-label="${it.t}"><span class="k">MASS EXTINCTION · 대멸종</span><h3>${it.t}</h3><span class="en" lang="en">${it.en}</span><div class="when">${it.when}</div><p>${it.b}</p></section>`;
+    }
+    return '';
+  };
+  let h = `<div class="story" style="--c:var(--${key})">`;
+  h += `<section class="intro"><h2>${st.intro.title}</h2>${st.intro.p.map(t => `<p>${t}</p>`).join('')}</section>`;
+  h += `<nav class="chapnav" id="chapnav" aria-label="장 바로가기">${st.chapters.map((c, i) => `<a href="#${c.id}">${i + 1}. ${c.period}</a>`).join('')}</nav>`;
+  st.chapters.forEach((c, i) => {
+    h += `<section class="chap" id="${c.id}"><div class="chap-h"><span class="no">CHAPTER ${i + 1}</span><b>${c.period}</b><span class="en" lang="en">${EN[c.period]}</span>
+      <span class="span">${PERIOD_SPAN[c.period]}</span><span class="theme">${c.theme}</span></div>${c.items.map(item).join('')}</section>`;
+  });
+  if (st.outro) h += `<section class="outro"><h2>${st.outro.t}</h2><p>${st.outro.b}</p><a href="${st.outro.href}">${st.outro.go}</a></section>`;
+  h += `<h2 style="margin-top:34px">이 전시실의 표본 모아 보기</h2>${gridByPeriod()}</div>`;
+  return h;
+}
+
+const box = document.getElementById('list');
+if (STORY[key]) {
+  box.innerHTML = storyHTML(STORY[key]);
+  /* 읽고 있는 장을 바로가기에 표시 */
+  const links = [...document.querySelectorAll('#chapnav a')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on) a.parentNode.scrollTo({ left: a.offsetLeft - 40, behavior: 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.chap').forEach(s => io.observe(s));
+} else if (!list.length) {
+  box.innerHTML = `<div class="empty">이 시대의 실물 표본은 아직 없어요. 그림과 자료로 보여 주는 <span class="badge ref">${esc(MUSEUM.badgeRef)}</span>을 준비하고 있어요.</div>`;
+} else {
+  box.innerHTML = gridByPeriod();
+}
 </script>
 <script src="../copyright.js"></script>
 </body>

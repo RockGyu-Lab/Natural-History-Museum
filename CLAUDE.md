@@ -30,7 +30,8 @@ copyright.js          저작권 문구(지구과학 World와 같은 파일)
 README.md, CLAUDE.md, 작업기록.md
 fossils/              화석 전시실
   index.html          전시실 로비(시간 여행 길 + 특별관)
-  room.html?r=pre|paleo|meso|ceno   시대관(선캄브리아·고생대·중생대·신생대), 기별로 표본 카드
+  room.html?r=pre|paleo|meso|ceno   시대관. stories.js에 이야기가 있으면 '이야기 전시실'(장별 글·화석 전시대·이름의 유래·대멸종), 없으면 기별 표본 카드
+  stories.js          시대관 이야기 내용(지금은 고생대관). 항목 종류는 파일 머리말 참고
   specimen.html?n=NN&from=…         표본 화면(사진, 이름표, 설명, 앞뒤 표본)
   cambrian.html       특별관: 캄브리아기 대폭발
   cephalopods.html    특별관: 두족류관(1~5부, 번호는 hall.js의 SPECIAL)
