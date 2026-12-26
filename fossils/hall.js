@@ -45,9 +45,9 @@ function badges(f) {
   if (f.note) b.push('<span class="badge self">선생님 채집</span>');
   return `<span class="badges">${b.join('')}</span>`;
 }
-function card(f, from) {
+function card(f, from, withId = true) {
   const q = from ? `&from=${from}` : '';
-  return `<a class="spec" href="specimen.html?n=${f.n}${q}">
+  return `<a class="spec"${withId ? ` id="f-${f.n}"` : ''} href="specimen.html?n=${f.n}${q}">
     <img class="ph" src="img/${String(f.n).padStart(2, '0')}-t.jpg" alt="${esc(f.name)} 사진" loading="lazy" width="480" height="480">
     <span class="tx"><span class="no">No. ${String(f.n).padStart(2, '0')}</span><b>${esc(f.name)}</b><span class="en" lang="en">${esc(f.en)}</span>${f.sci ? `<i>${esc(f.sci)}</i>` : ''}
     <small>${esc(f.period || f.era)}${f.period ? ` <span lang="en">${EN[f.period]}</span>` : ''}</small>${badges(f)}</span></a>`;
@@ -70,3 +70,11 @@ const SPECIAL = {
   ] }
 };
 const specialList = k => SPECIAL[k].parts.flatMap(p => p.n);
+/* 표본 화면에서 돌아오면(주소 끝 #f-번호) 방금 본 표본 자리로 가서 잠깐 빛나게 함 */
+function jumpToHash() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  el.scrollIntoView({ block: 'start' });   /* 위쪽 여백은 hall.css의 scroll-margin-top */
+  el.classList.add('here');
+  setTimeout(() => el.classList.remove('here'), 2200);
+}

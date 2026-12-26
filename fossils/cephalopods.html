@@ -24,6 +24,7 @@
 <script>
 document.getElementById('parts').innerHTML = SPECIAL.ceph.parts.map(p =>
   `<section class="part"><h2>${p.t}</h2><p>${p.d}</p><div class="grid">${p.n.map(n => card(byN(n), 'ceph')).join('')}</div></section>`).join('');
+jumpToHash();
 </script>
 <script src="../copyright.js"></script>
 </body>

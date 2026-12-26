@@ -94,12 +94,12 @@ const list = FOSSILS.filter(f => f.group === key).sort((a, b) => b.ma - a.ma || 
 const pad = n => String(n).padStart(2, '0');
 
 /* 기별 표본 목록(이야기가 없는 전시실, 또는 이야기 뒤의 '모아 보기') */
-function gridByPeriod() {
+function gridByPeriod(withId = true) {
   let h = '';
   for (const p of room.periods) {
     const g = list.filter(f => f.period === p);
     if (!g.length) continue;
-    h += `<div class="period-h"><b>${p} <span lang="en" style="font-weight:500;color:var(--muted)">${EN[p]}</span></b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
+    h += `<div class="period-h"><b>${p} <span lang="en" style="font-weight:500;color:var(--muted)">${EN[p]}</span></b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key, withId)).join('')}</div>`;
   }
   return h;
 }
@@ -111,7 +111,7 @@ function storyHTML(st) {
       case 'p': return `<p class="tx">${it.html}</p>`;
       case 'fossil': {
         const f = byN(it.n);
-        return `<a class="exh" href="specimen.html?n=${f.n}&from=${key}">
+        return `<a class="exh" id="f-${f.n}" href="specimen.html?n=${f.n}&from=${key}">
           <img src="img/${pad(f.n)}-t.jpg" alt="${esc(f.name)} 사진" loading="lazy" width="480" height="480">
           <span><span class="lab">실물 화석 · No. ${pad(f.n)}</span><span class="nm">${esc(f.name)}</span>
           <span class="meta"><span lang="en">${esc(f.en)}</span>${f.sci ? ` · <i>${esc(f.sci)}</i>` : ''}</span>
@@ -136,7 +136,7 @@ function storyHTML(st) {
       <span class="span">${PERIOD_SPAN[c.period]}</span><span class="theme">${c.theme}</span></div>${c.items.map(item).join('')}</section>`;
   });
   if (st.outro) h += `<section class="outro"><h2>${st.outro.t}</h2><p>${st.outro.b}</p><a href="${st.outro.href}">${st.outro.go}</a></section>`;
-  h += `<h2 style="margin-top:34px">이 전시실의 표본 모아 보기</h2>${gridByPeriod()}</div>`;
+  h += `<h2 style="margin-top:34px">이 전시실의 표본 모아 보기</h2>${gridByPeriod(false)}</div>`;
   return h;
 }
 
@@ -161,6 +161,7 @@ if (STORY[key]) {
 } else {
   box.innerHTML = gridByPeriod();
 }
+jumpToHash();
 </script>
 <script src="../copyright.js"></script>
 </body>

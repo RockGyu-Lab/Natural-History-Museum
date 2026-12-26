@@ -50,3 +50,5 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .spec small span{color:var(--muted);font-size:.7rem}
 .band .enb{display:block;font-size:.62rem;font-weight:500;letter-spacing:.04em;opacity:.85}
 .en-sub{display:block;font-size:.8rem;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.here{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(246,195,91,.35)!important;transition:box-shadow .3s}
+[id^="f-"]{scroll-margin-top:22vh;scroll-margin-top:22dvh}

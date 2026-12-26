@@ -77,7 +77,7 @@ if (SPECIAL[from]) { list = specialList(from).map(byN); backHref = SPECIAL[from]
 else if (ROOMS[from]) { list = FOSSILS.filter(x => x.group === from).sort((a, b) => b.ma - a.ma || a.n - b.n); backHref = `room.html?r=${from}`; backName = ROOMS[from].name; }
 else { list = FOSSILS; backHref = './index.html'; backName = '화석 전시실'; }
 const back = document.getElementById('back');
-back.href = backHref; back.textContent = `← ${backName}`;
+back.href = `${backHref}#f-${f.n}`;   /* 돌아가면 방금 본 표본 자리로 */ back.textContent = `← ${backName}`;
 const i = list.indexOf(f), prev = list[i - 1], next = list[i + 1];
 const link = (x, cls, label) => x ? `<a class="${cls}" href="specimen.html?n=${x.n}&from=${from}"><small>${label}</small>${esc(x.name)}</a>` : '<span></span>';
 document.getElementById('nav').innerHTML = link(prev, 'prev', '◀ 이전 표본') + link(next, 'next', '다음 표본 ▶');
