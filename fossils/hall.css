@@ -1,44 +1,47 @@
-/* 화석 전시실 공통 모양: 어두운 전시실 + 금빛 글씨 (박물관 입구와 같은 색) */
-:root{color-scheme:dark;--bg:#14110d;--bg2:#1d1914;--card:#231e17;--line:rgba(217,180,106,.28);--fg:#f2e9d8;--muted:#bfb39c;--gold:#d9b46a;--gold2:#f0d595;
-  --paleo:#5f8f6a;--meso:#4f7fb0;--ceno:#c08a3e;--pre:#8a6a9a;--modern:#3f8f9a;--cam:#7a2e3a;--cep:#21566b}
+/* 화석 전시실 공통 모양: 박물관 입구와 같은 밤의 유리 느낌 (빛나는 선, 유리 카드)
+   --gold 화석 호박색(강조), --gold2 청록(제목·링크), 시대 색: 선캄브리아 보라, 고생대 초록, 중생대 파랑, 신생대 노랑 */
+:root{color-scheme:dark;--bg:#050814;--card:rgba(120,160,255,.07);--line:rgba(150,180,255,.18);--fg:#e8eef9;--muted:#93a3c2;--gold:#f6c35b;--gold2:#67e8f9;
+  --paleo:#4ade80;--meso:#60a5fa;--ceno:#fbbf24;--pre:#c084fc;--modern:#2dd4bf;--cam:#fb7185;--cep:#38bdf8}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -10%,#3a2f22 0%,var(--bg) 60%) no-repeat,var(--bg);color:var(--fg);
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 90% 50% at 50% 0%,#16234a 0%,#0a1028 45%,var(--bg) 80%) no-repeat,var(--bg);color:var(--fg);
   font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.6}
 main{max-width:960px;margin:0 auto;padding:clamp(14px,3.5vw,28px) clamp(14px,4vw,24px) 48px}
 a{color:var(--gold2)}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.back{font-size:.9rem;text-decoration:none;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);background:rgba(0,0,0,.2)}
-.crumb{font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
-h1{margin:6px 0 2px;font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:800;letter-spacing:.03em;color:#fff6e4}
+.back{font-size:.9rem;text-decoration:none;padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);background:var(--card)}
+.back:hover{border-color:var(--gold2)}
+.crumb{font-size:.74rem;letter-spacing:.2em;color:var(--muted)}
+h1{margin:6px 0 2px;font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:800;letter-spacing:.03em;color:#fff}
 .lead{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-h2{font-size:1.1rem;margin:26px 0 10px;color:var(--gold2);letter-spacing:.03em}
+h2{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:700;letter-spacing:.2em;margin:26px 0 12px;color:var(--gold2)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 /* 표지 */
 .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:0 8px;border-radius:999px;line-height:1.6;white-space:nowrap}
 .badge.own{background:var(--gold);color:#2a1a08}
-.badge.ref{color:#d9cdb5;border:1px solid #8d8270}
-.badge.rep{background:#5a4a6e;color:#efe6ff}
-.badge.now{background:var(--modern);color:#e9fbff}
-.badge.self{background:#7a5a2a;color:#fff1d6}
+.badge.ref{color:#cbd5e1;border:1px solid #64748b}
+.badge.rep{color:#ddd6fe;border:1px solid #8b5cf6}
+.badge.now{color:#99f6e4;border:1px solid var(--modern)}
+.badge.self{color:#fecaca;border:1px solid #f87171}
 .badges{display:flex;gap:4px;flex-wrap:wrap}
 /* 표본 카드 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.spec{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
-.spec:hover{transform:translateY(-2px);border-color:var(--gold)}
-.spec .ph{aspect-ratio:1;background:#2b2620;display:block;width:100%;height:auto;object-fit:cover}
+.spec{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s,box-shadow .15s}
+.spec:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 0 18px rgba(246,195,91,.18)}
+.spec .ph{aspect-ratio:1;background:#111a33;display:block;width:100%;height:auto;object-fit:cover}
 .spec .tx{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px}
 .spec b{font-size:.95rem;line-height:1.35}
 .spec i{font-size:.76rem;color:var(--muted)}
-.spec small{font-size:.76rem;color:var(--gold2)}
+.spec small{font-size:.76rem;color:var(--gold)}
 .no{font-size:.7rem;color:var(--muted);letter-spacing:.05em}
 /* 지질 시대 띠 */
-.band{display:flex;gap:2px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
-.band a,.band span{flex:1 0 auto;text-align:center;font-size:.76rem;padding:5px 8px;border-radius:6px;text-decoration:none;color:#fff;opacity:.55;white-space:nowrap}
-.band .on{opacity:1;font-weight:700;box-shadow:0 0 0 2px #fff inset}
-.band .pre{background:var(--pre)}.band .paleo{background:var(--paleo)}.band .meso{background:var(--meso)}.band .ceno{background:var(--ceno)}
+.band{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.band a,.band span{flex:1 0 auto;text-align:center;font-size:.8rem;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--c);border:1px solid var(--c);opacity:.55;white-space:nowrap;background:var(--card)}
+.band .on{opacity:1;font-weight:700;box-shadow:0 0 14px var(--c),inset 0 0 10px rgba(255,255,255,.06)}
+.band .pre{--c:var(--pre)}.band .paleo{--c:var(--paleo)}.band .meso{--c:var(--meso)}.band .ceno{--c:var(--ceno)}
 .period-h{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.period-h b{font-size:1.02rem;color:#fff3dc}
+.period-h b{font-size:1.02rem;color:#fff}
 .period-h span{font-size:.8rem;color:var(--muted)}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:.92rem}
 .soon{font-size:.8rem;color:var(--muted)}
