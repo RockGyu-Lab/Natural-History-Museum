@@ -20,10 +20,20 @@
 
 ## 폴더 구조
 ```
-README.md        사용자용 설명서
-CLAUDE.md        작업 안내(이 파일)
-작업기록.md      날짜별 작업 기록과 남은 일 (작업을 시작할 때 읽고, 마칠 때 적음)
-fossils/catalog.tsv  화석 표본 목록(드라이브 사진 파일 이름, 이름표 내용)
+index.html            박물관 입구(건물 정면). 오른쪽 문 화석 전시실, 왼쪽 문 광물 전시실(준비 중)
+site.js               박물관 이름·표지 이름 설정(이름을 바꿀 때 이 파일만 고침)
+copyright.js          저작권 문구(지구과학 World와 같은 파일)
+README.md, CLAUDE.md, 작업기록.md
+fossils/              화석 전시실
+  index.html          전시실 로비(시간 여행 길 + 특별관)
+  room.html?r=pre|paleo|meso|ceno   시대관(선캄브리아·고생대·중생대·신생대), 기별로 표본 카드
+  specimen.html?n=NN&from=…         표본 화면(사진, 이름표, 설명, 앞뒤 표본)
+  cambrian.html       특별관: 캄브리아기 대폭발
+  cephalopods.html    특별관: 두족류관(1~5부, 번호는 hall.js의 SPECIAL)
+  hall.css, hall.js   전시실 공통 모양·기능(전시실 정보, 시대 띠, 카드, 특별관 구성)
+  data.js             표본 자료(화면용). 원문 기록은 catalog.tsv
+  catalog.tsv         이름표 원문과 고친 내용 기록
+  img/NN-1.jpg …      휴대폰용 사진(긴 변 1400px), NN-t.jpg 목록용 정사각형(480px)
 ```
 
 ## 작업 시작과 마무리

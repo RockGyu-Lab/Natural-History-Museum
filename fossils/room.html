@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전시실 · {name}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./hall.css">
+</head>
+<body>
+<main>
+  <div class="top"><a class="back" href="./index.html">← 화석 전시실</a><span class="crumb" data-museum="name">설국 자연사박물관</span></div>
+  <div id="bandBox"></div>
+  <h1 id="title">전시실</h1>
+  <p class="lead" id="span"></p>
+  <div id="list"></div>
+</main>
+<script src="../site.js"></script>
+<script src="./data.js"></script>
+<script src="./hall.js"></script>
+<script>
+const r = new URLSearchParams(location.search).get('r');
+const key = ROOMS[r] ? r : 'paleo';
+const room = ROOMS[key];
+document.title = document.title.replace('전시실', room.name);
+document.getElementById('bandBox').innerHTML = band(key);
+document.getElementById('title').textContent = room.name;
+document.getElementById('span').textContent = room.span;
+const list = FOSSILS.filter(f => f.group === key).sort((a, b) => b.ma - a.ma || a.n - b.n);
+let html = '';
+if (!list.length) {
+  html = `<div class="empty">이 시대의 실물 표본은 아직 없어요. 그림과 자료로 보여 주는 <span class="badge ref">${esc(MUSEUM.badgeRef)}</span>을 준비하고 있어요.</div>`;
+} else {
+  for (const p of room.periods) {
+    const g = list.filter(f => f.period === p);
+    if (!g.length) continue;
+    html += `<div class="period-h"><b>${p}</b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
+  }
+}
+document.getElementById('list').innerHTML = html;
+</script>
+<script src="../copyright.js"></script>
+</body>
+</html>

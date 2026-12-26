@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화석 전시실 · {name}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./hall.css">
+<style>
+.timeline{display:grid;gap:12px}
+.room{display:grid;grid-template-columns:8px 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.room:hover{border-color:var(--gold)}
+.room .bar{background:var(--c)}
+.room .in{padding:14px 16px 12px}
+.room .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.room b{font-size:1.15rem;color:#fff3dc}
+.room .span{font-size:.8rem;color:var(--muted)}
+.room .cnt{font-size:.8rem;color:var(--gold2);white-space:nowrap}
+.strip{display:flex;gap:6px;margin-top:10px;overflow:hidden}
+.strip img{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#2b2620}
+.room p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+.arrow{display:block;text-align:center;color:var(--muted);font-size:.8rem;line-height:1;margin:-4px 0}
+.specials{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sp{display:block;padding:16px;border-radius:16px;text-decoration:none;color:#fff;border:1px solid var(--line);background:linear-gradient(135deg,var(--c),#1b1712)}
+.sp .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--gold2)}
+.sp b{display:block;font-size:1.15rem;margin:2px 0 4px}
+.sp span.s{font-size:.86rem;color:#e7dccb}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="back" href="../index.html">← 박물관 입구</a><span class="crumb" data-museum="name">설국 자연사박물관</span></div>
+  <h1>화석 전시실</h1>
+  <p class="lead">지구의 오랜 역사를 따라 걸어 보세요. 가장 오래된 시대부터 지금까지, 시대 순서로 전시실이 이어져 있어요.</p>
+
+  <h2>시간 여행 길 (상설 전시)</h2>
+  <div class="timeline" id="timeline"></div>
+
+  <h2 id="special">특별관</h2>
+  <div class="specials">
+    <a class="sp" href="cambrian.html" style="--c:var(--cam)"><span class="tag">특별관</span><b>캄브리아기 대폭발</b><span class="s">약 5억 년 전, 바다에 갑자기 다양한 동물이 나타났어요.</span></a>
+    <a class="sp" href="cephalopods.html" style="--c:var(--cep)"><span class="tag">특별관 · 시리즈</span><b>두족류관</b><span class="s">곧은 껍데기에서 암모나이트, 그리고 지금의 앵무조개까지</span></a>
+  </div>
+</main>
+<script src="../site.js"></script>
+<script src="./data.js"></script>
+<script src="./hall.js"></script>
+<script>
+const desc = {
+  pre: '지구가 생기고 처음 생명이 나타난 아주 긴 시간이에요.',
+  paleo: '바닷속 생물이 크게 늘어나고, 생물이 육지로 올라온 시대예요.',
+  meso: '공룡과 암모나이트의 시대예요.',
+  ceno: '포유류가 번성하고 사람이 나타난 시대예요.'
+};
+document.getElementById('timeline').innerHTML = ['pre', 'paleo', 'meso', 'ceno'].map((k, i) => {
+  const list = FOSSILS.filter(f => f.group === k).sort((a, b) => b.ma - a.ma);
+  const strip = list.slice(0, 8).map(f => `<img src="img/${String(f.n).padStart(2, '0')}-t.jpg" alt="" loading="lazy">`).join('');
+  return (i ? '<span class="arrow" aria-hidden="true">▼</span>' : '') +
+    `<a class="room" href="room.html?r=${k}" style="--c:var(--${k})"><span class="bar"></span><span class="in">
+      <span class="h"><b>${ROOMS[k].name}</b><span class="cnt">${list.length ? `표본 ${list.length}점` : '자료 전시'}</span></span>
+      <span class="span">${ROOMS[k].span}</span><p>${desc[k]}</p>${strip ? `<span class="strip">${strip}</span>` : ''}</span></a>`;
+}).join('');
+</script>
+<script src="../copyright.js"></script>
+</body>
+</html>

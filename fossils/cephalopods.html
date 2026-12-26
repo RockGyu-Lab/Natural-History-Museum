@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두족류관 · {name}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./hall.css">
+<style>.part{margin-top:22px}.part h2{margin:0 0 2px}.part p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.hero{border-radius:16px;padding:16px;background:linear-gradient(135deg,var(--cep),#1b1712);border:1px solid var(--line)}
+.hero p{margin:0;color:#e7dccb}</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="back" href="./index.html">← 화석 전시실</a><span class="crumb">특별관 · 시리즈</span></div>
+  <h1>두족류관</h1>
+  <div class="hero"><p>오징어, 문어, 앵무조개처럼 머리에 다리가 붙어 있는 동물을 <b>두족류</b>라고 해요. 암모나이트도 두족류예요. 약 5억 년 동안 이어진 두족류의 이야기를 차례대로 따라가 보세요.</p></div>
+  <div id="parts"></div>
+</main>
+<script src="../site.js"></script>
+<script src="./data.js"></script>
+<script src="./hall.js"></script>
+<script>
+document.getElementById('parts').innerHTML = SPECIAL.ceph.parts.map(p =>
+  `<section class="part"><h2>${p.t}</h2><p>${p.d}</p><div class="grid">${p.n.map(n => card(byN(n), 'ceph')).join('')}</div></section>`).join('');
+</script>
+<script src="../copyright.js"></script>
+</body>
+</html>
