@@ -22,7 +22,7 @@
 21	20261223_142822,20261223_142828	20261223_142839	독일 암모나이트	Germany Ammonite	Dactylioceras sp.	중생대 쥐라기(약 1억 8,000만 년 전) [이름표: 중생대 쥐라기(약 1억 4,500만년 전) → 선생님 확인으로 고침]	독일(Holzmaden, Germany)
 22	20261223_142911,20261223_142942	20261223_143008	암모나이트	Ammonite	Cleoniceras besairiei	중생대 백악기(약 1억 1,000만 년 전)	마다가스카르(Mahajanga, Madagascar)
 23	20261223_143018	20261223_143027	주름이 있는 암모나이트	Ammonite with Rib	Perisphinctes sp.	중생대 쥐라기(1.6억 년 전)	마다가스카르(Madagascar) Andrangory Formation
-24	20261223_143114,20261223_143122	20261223_143132	주름이 있는 암모나이트	Ammonite with Rib	Pakinsonia sp.	중생대 쥐라기(1.7억 년 전)	영국(England) Coombe Quarry
+24	20261223_143114,20261223_143122	20261223_143132	주름이 있는 암모나이트	Ammonite with Rib	Parkinsonia sp. [이름표: Pakinsonia sp.(철자 잘못)]	중생대 쥐라기(1.7억 년 전)	영국(England) Coombe Quarry
 25	20261223_143155	20261223_143209	돌기가 있는 암모나이트	Ammonite with Spine	Douvilleiceras sp.	중생대 백악기(1.05억 년 전)	마다가스카르(Madagascar) Ambariminga Formation
 26	20261223_143246	20261223_143254	암모나이트(적철석 치환)	Ammonite replaced with Hematite	Pleydellia sp.	중생대 쥐라기(1.7억 년 전)	모로코(Morocco) Atlas Mountain Formation
 27	20261223_143405,20261223_143412	20261223_143419	앵무조개	Nautilus	Cymatoceras sakalavum	중생대 백악기(약 1억 1,000만 년 전)	마다가스카르(Madagascar)
@@ -38,7 +38,7 @@
 37	20261223_144715	20261223_144800	발틱호박	Baltic Amber	미상	신생대 고진기 에오세(약 5,000만 년 전)	리투아니아(Lithuania) Baltic Formation
 38	20261223_144814,20261223_144821	20261223_144836	코팔	Copal	-	신생대 제4기 플라이스토세(200만 년 전)	콜롬비아(Colombia)
 39	20261223_144912,20261223_144927	20261223_144938	경골어류	Osteichthyes	Knightia sp.	신생대 고진기 에오세(약 5,000만 년 전)	미국(Wyoming, USA) 지층: Green River Formation
-40	20261223_145012,20261223_145024	20261223_145033	원시 악상어 이빨	Mackerel Shark Tooth	Otudus obliquus	신생대 고진기 에오세(약 5,500만 년 전)	모로코(Khouribga, Morocco)
+40	20261223_145012,20261223_145024	20261223_145033	원시 악상어 이빨	Mackerel Shark Tooth	Otodus obliquus [이름표: Otudus obliquus(철자 잘못)]	신생대 고진기 에오세(약 5,500만 년 전)	모로코(Khouribga, Morocco)
 41	20261223_145112,20261223_145125	20261223_145133	화폐석	Nummulites	Nummulites globulosus	신생대 고진기 에오세(약 5,000만 년 전)	튀니지(Tunisia)
 42	20261223_145149	20261223_145157	성게	Sea Urchin / Sand Dollar	Astrodapsis antiseli	신생대 신진기 마이오세(약 900만 년 전)	미국(California, USA)
 43	20261223_145238,20261223_145245	20261223_145328	울리매머드 이빨	Woolly Mammuthus Tooth	Mammuthus primigenius	신생대 제4기 플라이스토세(약 12,000년 전)	러시아(Russia)
