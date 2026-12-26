@@ -86,7 +86,7 @@ document.getElementById('nav').innerHTML = link(prev, 'prev', '◀ 이전 표본
 document.getElementById('label').innerHTML = `
   <div class="no">No. ${pad(f.n)}</div>
   <div class="nm">${esc(f.name)}</div><div class="en">${esc(f.en)}</div>
-  <dl>${f.sci ? `<dt>학명</dt><dd><i>${esc(f.sci)}</i></dd>` : ''}<dt>시대</dt><dd>${esc(f.era)}</dd><dt>산지</dt><dd>${esc(f.loc)}</dd></dl>
+  <dl>${f.sci ? `<dt>학명</dt><dd><i>${esc(f.sci)}</i></dd>` : ''}<dt>시대</dt><dd>${esc(f.era)}${eraEn(f.era) ? `<span class="en-sub" lang="en">${eraEn(f.era)}</span>` : ''}</dd><dt>산지</dt><dd>${esc(f.loc)}</dd></dl>
   ${badges(f)}${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}`;
 if (f.about) document.getElementById('about').innerHTML = f.about;
 

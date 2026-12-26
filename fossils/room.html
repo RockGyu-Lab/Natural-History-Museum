@@ -24,7 +24,7 @@ const key = ROOMS[r] ? r : 'paleo';
 const room = ROOMS[key];
 document.title = document.title.replace('전시실', room.name);
 document.getElementById('bandBox').innerHTML = band(key);
-document.getElementById('title').textContent = room.name;
+document.getElementById('title').innerHTML = `${room.name}<span class="en-sub" lang="en">${ROOM_EN[key]}</span>`;
 document.getElementById('span').textContent = room.span;
 const list = FOSSILS.filter(f => f.group === key).sort((a, b) => b.ma - a.ma || a.n - b.n);
 let html = '';
@@ -34,7 +34,7 @@ if (!list.length) {
   for (const p of room.periods) {
     const g = list.filter(f => f.period === p);
     if (!g.length) continue;
-    html += `<div class="period-h"><b>${p}</b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
+    html += `<div class="period-h"><b>${p} <span lang="en" style="font-weight:500;color:var(--muted)">${EN[p]}</span></b><span>${PERIOD_SPAN[p]} · ${g.length}점</span></div><div class="grid">${g.map(f => card(f, key)).join('')}</div>`;
   }
 }
 document.getElementById('list').innerHTML = html;

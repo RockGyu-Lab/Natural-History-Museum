@@ -15,6 +15,24 @@ const PERIOD_SPAN = {
   '백악기': '약 1억 4,500만 ~ 6,600만 년 전', '고진기': '약 6,600만 ~ 2,300만 년 전',
   '신진기': '약 2,300만 ~ 260만 년 전', '제4기': '약 260만 년 전 ~ 현재'
 };
+/* 지질 시대 영어 병기 */
+const EN = {
+  '선캄브리아 시대': 'Precambrian', '고생대': 'Paleozoic Era', '중생대': 'Mesozoic Era', '신생대': 'Cenozoic Era',
+  '캄브리아기': 'Cambrian', '오르도비스기': 'Ordovician', '실루리아기': 'Silurian', '데본기': 'Devonian', '석탄기': 'Carboniferous', '페름기': 'Permian',
+  '트라이아스기': 'Triassic', '쥐라기': 'Jurassic', '백악기': 'Cretaceous', '고진기': 'Paleogene', '신진기': 'Neogene', '제4기': 'Quaternary',
+  '에오세': 'Eocene', '마이오세': 'Miocene', '플라이스토세': 'Pleistocene'
+};
+const ROOM_EN = { pre: 'Precambrian', paleo: 'Paleozoic Era', meso: 'Mesozoic Era', ceno: 'Cenozoic Era' };
+/* '신생대 신진기 마이오세 전기(…)' → 'Cenozoic Era · Neogene · Early Miocene' */
+function eraEn(era) {
+  const words = era.replace(/\(.*$/, '').trim().split(/\s+/);
+  const out = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (EN[w]) { const early = words[i + 1] === '전기' ? 'Early ' : words[i + 1] === '후기' ? 'Late ' : ''; out.push(early + EN[w]); }
+  }
+  return out.join(' · ');
+}
 const byN = n => FOSSILS.find(f => f.n === n);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -31,12 +49,12 @@ function card(f, from) {
   const q = from ? `&from=${from}` : '';
   return `<a class="spec" href="specimen.html?n=${f.n}${q}">
     <img class="ph" src="img/${String(f.n).padStart(2, '0')}-t.jpg" alt="${esc(f.name)} 사진" loading="lazy" width="480" height="480">
-    <span class="tx"><span class="no">No. ${String(f.n).padStart(2, '0')}</span><b>${esc(f.name)}</b>${f.sci ? `<i>${esc(f.sci)}</i>` : ''}
-    <small>${esc(f.period || f.era)}</small>${badges(f)}</span></a>`;
+    <span class="tx"><span class="no">No. ${String(f.n).padStart(2, '0')}</span><b>${esc(f.name)}</b><span class="en" lang="en">${esc(f.en)}</span>${f.sci ? `<i>${esc(f.sci)}</i>` : ''}
+    <small>${esc(f.period || f.era)}${f.period ? ` <span lang="en">${EN[f.period]}</span>` : ''}</small>${badges(f)}</span></a>`;
 }
 function band(cur) {
   return `<nav class="band" aria-label="지질 시대">` + ['pre', 'paleo', 'meso', 'ceno'].map(k =>
-    `<a class="${k}${k === cur ? ' on' : ''}" href="room.html?r=${k}"${k === cur ? ' aria-current="page"' : ''}>${ROOMS[k].name.replace('관', '')}</a>`).join('') + `</nav>`;
+    `<a class="${k}${k === cur ? ' on' : ''}" href="room.html?r=${k}"${k === cur ? ' aria-current="page"' : ''}>${ROOMS[k].name.replace('관', '')}<span class="enb" lang="en">${ROOM_EN[k]}</span></a>`).join('') + `</nav>`;
 }
 /* 특별관에 놓인 표본 (표본 정보는 data.js 한곳에만 있고, 여기서는 번호만 고름) */
 const SPECIAL = {

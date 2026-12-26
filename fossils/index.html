@@ -59,7 +59,7 @@ document.getElementById('timeline').innerHTML = ['pre', 'paleo', 'meso', 'ceno']
   const strip = list.slice(0, 8).map(f => `<img src="img/${String(f.n).padStart(2, '0')}-t.jpg" alt="" loading="lazy">`).join('');
   return (i ? '<span class="arrow" aria-hidden="true">▼</span>' : '') +
     `<a class="room" href="room.html?r=${k}" style="--c:var(--${k})"><span class="bar"></span><span class="in">
-      <span class="h"><b>${ROOMS[k].name}</b><span class="cnt">${list.length ? `표본 ${list.length}점` : '자료 전시'}</span></span>
+      <span class="h"><b>${ROOMS[k].name} <span lang="en" style="font-size:.78rem;font-weight:500;color:var(--muted)">${ROOM_EN[k]}</span></b><span class="cnt">${list.length ? `표본 ${list.length}점` : '자료 전시'}</span></span>
       <span class="span">${ROOMS[k].span}</span><p>${desc[k]}</p>${strip ? `<span class="strip">${strip}</span>` : ''}</span></a>`;
 }).join('');
 </script>
